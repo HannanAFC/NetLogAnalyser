@@ -41,12 +41,22 @@ jobs:
             text="$COMMIT_MESSAGE"
           fi
 
+          subject="${text%%$'\n'*}"
+          if [[ "$subject" == "Merge pull request "* ]]; then
+            rest="${text#*$'\n'}"
+            rest="${rest#$'\n'}"
+            subject="${rest%%$'\n'*}"
+          fi
+
           skip=false
           skip_docs_site=false
-          case "$text" in
-            *"[skip-tests]"*) skip=true; skip_docs_site=true ;;
-            *"docs:"*)        skip=true ;;
-          esac
+          if [[ "$text" == *"[skip-tests]"* ]]; then
+            skip=true
+            skip_docs_site=true
+          # Only a change labelled docs (docs:, docs(scope): or docs!:) skips the tests
+          elif [[ "$subject" =~ ^docs(\([^\)]*\))?!?: ]]; then
+            skip=true
+          fi
 
           echo "skip-tests=$skip" >> "$GITHUB_OUTPUT"
           echo "skip-docs-site=$skip_docs_site" >> "$GITHUB_OUTPUT"
