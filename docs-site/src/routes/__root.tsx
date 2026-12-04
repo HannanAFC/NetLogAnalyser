@@ -1,5 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
-import appCss from '@/styles/app.css?url';
+import '@/styles/app.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import { RootProvider } from 'fumadocs-ui/provider/tanstack';
 import { TanStackDevtools } from '@tanstack/react-devtools';
@@ -39,10 +39,6 @@ export const Route = createRootRoute(
                 {
                     rel: 'canonical',
                     href: env.docsUrl
-                },
-                {
-                    rel: 'stylesheet',
-                    href: appCss
                 },
                 {
                     rel: 'preload',
