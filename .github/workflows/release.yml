@@ -44,7 +44,14 @@ jobs:
             exit 1
           fi
 
-          if [[ "$COMMIT_MESSAGE" == *"docs"* ]]; then
+          subject="${COMMIT_MESSAGE%%$'\n'*}"
+          if [[ "$subject" == "Merge pull request "* ]]; then
+            rest="${COMMIT_MESSAGE#*$'\n'}"
+            rest="${rest#$'\n'}"
+            subject="${rest%%$'\n'*}"
+          fi
+          # Only a commit labelled docs (docs:, docs(scope): or docs!:) counts as docs-only
+          if [[ "$subject" =~ ^docs(\([^\)]*\))?!?: ]]; then
             echo "::error::Releases cannot be created from a docs-only commit."
             exit 1
           fi
