@@ -113,6 +113,10 @@ jobs:
           SECRET_KEY: unused
           REDIS_URL: redis://localhost:6379
 
+      # Image names must be lowercase, and the owner isn't (docker/metadata-action does this for the release images)
+      - name: Set Image Name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/netloganalyser-docs" >> "$GITHUB_ENV"
+
       - uses: docker/setup-buildx-action@v4
 
       - name: Log in to GHCR
@@ -134,8 +138,8 @@ jobs:
             FRONTEND_URL=${{ env.FRONTEND_URL }}
             BACKEND_URL=${{ env.BACKEND_URL }}
           tags: |
-            ghcr.io/${{ github.repository_owner }}/netloganalyser-docs:${{ env.TAG }}
-            ghcr.io/${{ github.repository_owner }}/netloganalyser-docs:sha-${{ github.sha }}
+            ${{ env.IMAGE }}:${{ env.TAG }}
+            ${{ env.IMAGE }}:sha-${{ github.sha }}
           cache-from: type=gha,scope=docs-${{ env.TAG }}
           cache-to: type=gha,mode=max,scope=docs-${{ env.TAG }}
 
