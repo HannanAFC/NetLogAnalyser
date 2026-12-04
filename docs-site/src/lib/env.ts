@@ -1,3 +1,6 @@
+// A schema file baked in at build time (the Docker image) replaces fetching it from the backend
+const openapiFile = process.env.OPENAPI_FILE || undefined;
+
 const raw: Record< string, string | undefined > =
 {
     DOCS_URL:     process.env.DOCS_URL,
@@ -5,6 +8,9 @@ const raw: Record< string, string | undefined > =
     BACKEND_URL:  process.env.BACKEND_URL,
     OPENAPI_URL:  process.env.OPENAPI_URL
 };
+
+// Only one source of the schema is needed
+if ( openapiFile ) delete raw.OPENAPI_URL;
 
 function load( ): Record< keyof typeof raw, string >
 {
@@ -56,6 +62,8 @@ export const env =
     frontendUrl: values.FRONTEND_URL,
     /** Backend URL, linked from the nav. */
     backendUrl:  values.BACKEND_URL,
-    /** OpenAPI schema the API reference pages are generated from. */
-    openapiUrl:  values.OPENAPI_URL
+    /** OpenAPI schema the API reference pages are generated from, fetched from the backend... */
+    openapiUrl:  values.OPENAPI_URL as string | undefined,
+    /** ...or read from this file, when set. */
+    openapiFile
 };
