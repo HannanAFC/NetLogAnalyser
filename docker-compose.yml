@@ -74,7 +74,7 @@ services:
       retries: 5
 
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     profiles: ["dev"]
     env_file:
       - .env
@@ -91,7 +91,7 @@ services:
       retries: 5
 
   test-db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     profiles: ["dev"]
     environment:
       - POSTGRES_USER=NetlogAnalyserUserTest
