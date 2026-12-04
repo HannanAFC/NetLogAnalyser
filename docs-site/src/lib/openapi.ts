@@ -7,7 +7,13 @@ export const openapi = createOpenAPI(
         {
             my_schema: async( ) =>
                 {
-                    const res = await fetch( env.openapiUrl );
+                    if ( env.openapiFile )
+                    {
+                        const { readFile } = await import( 'node:fs/promises' );
+                        return JSON.parse( await readFile( env.openapiFile, 'utf8' ) );
+                    }
+
+                    const res = await fetch( env.openapiUrl as string );
                     return res.json( );
                 }
         }

@@ -21,7 +21,10 @@ services:
     restart: unless-stopped
 
   docs-site:
-    build: ./docs-site
+    # Built and pushed by CI (.github/workflows/ci.yml); Dokploy only pulls it. Set DOCS_TAG=staging on staging.
+    # Local development builds it instead, through docker-compose.override.yml.
+    image: ghcr.io/hannanafc/netloganalyser-docs:${DOCS_TAG:-production}
+    pull_policy: always
     env_file:
       - .env
     expose:
