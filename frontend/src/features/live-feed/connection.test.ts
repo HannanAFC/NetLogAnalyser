@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Mock } from 'vitest';
-
+import { LiveFeedSocket } from '#/features/live-feed/connection';
 import type { ConnectionStatus, LiveFeedSocketCallbacks } from '#/features/live-feed/connection';
+import type { Mock } from 'vitest';
 import type { LogEntry } from '#/lib/logs/types';
 
 // ═══════════════════════════════════════════════════════════════════
@@ -16,9 +16,6 @@ const { mockRequestWsTicket } = vi.hoisted( ( ) => ( {
 vi.mock( '#/features/live-feed/api', ( ) => ( {
 	requestWsTicket: mockRequestWsTicket
 } ) );
-
-// eslint-disable-next-line import/first
-import { LiveFeedSocket } from '#/features/live-feed/connection';
 
 // ═══════════════════════════════════════════════════════════════════
 // Mock WebSocket

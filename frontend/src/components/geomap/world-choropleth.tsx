@@ -3,11 +3,11 @@ import { ComposableMap, Geographies, Geography, ZoomableGroup } from 'react-simp
 import worldAtlas from 'world-atlas/countries-110m.json';
 
 import { useState } from 'react';
+import { numericToAlpha2, numericToName } from '#/lib/geomap/country-codes';
+import { useDebounce } from '#/lib/utils';
 import { Card } from '../ui/card';
 import { MapPopup } from './map-popup';
 import type { GeoEntry } from '#/lib/analytics/types';
-import { numericToAlpha2, numericToName } from '#/lib/geomap/country-codes';
-import { useDebounce } from '#/lib/utils';
 
 interface WorldChoroplethProps
 {

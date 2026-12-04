@@ -1,10 +1,10 @@
 import axios from 'axios';
-import type { RefreshResponse } from '#/lib/auth/types';
-import type { AxiosError } from 'axios';
 import { queryClient } from '#/lib/api/query-client';
 import { sessionQueryKey } from '#/lib/auth/session-key';
 import { tokenStore } from '#/lib/auth/token-store';
 import { env } from '#/lib/env';
+import type { AxiosError } from 'axios';
+import type { RefreshResponse } from '#/lib/auth/types';
 
 declare module 'axios'
 {

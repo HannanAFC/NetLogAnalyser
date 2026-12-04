@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { createColumnHelper, metaHelper, tableFeatures, useTable } from '@tanstack/react-table';
+import { Button } from '#/components/ui/button';
+import { useTopTalkers } from '#/features/analytics/hooks';
 import { Card } from '../ui/card';
 import { TableLoadingErrorMessage } from '../ui/table-loading-error-message';
 import { TableNoRecentsErrorMessage } from '../ui/table-no-recents-error-message';
@@ -8,8 +10,6 @@ import { AnomalyIndicator } from '../live-feed/anomaly-indicator';
 import type { TopTalkerEntry } from '#/lib/analytics/types';
 import type { SkeletonColumn } from '../ui/skeleton-table';
 import type { Direction, Metric, TimeRangeParams } from '#/features/analytics/schemas';
-import { Button } from '#/components/ui/button';
-import { useTopTalkers } from '#/features/analytics/hooks';
 
 interface TopTalkersTableProps
 {
