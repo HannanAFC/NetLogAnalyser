@@ -1,6 +1,6 @@
+import { apiClient } from '#/lib/api/client';
 import type { AnomaliesParams, GeoParams, TimeRangeParams, TimeseriesParams, TopTalkersParams } from './schemas';
 import type { AnomaliesResponse, GeoResponse, ProtocolsResponse, SummaryResponse, TimeSeriesResponse, TopTalkersResponse } from '#/lib/analytics/types';
-import { apiClient } from '#/lib/api/client';
 
 export async function getSummaryRequest( params: TimeRangeParams ): Promise< SummaryResponse >
 {

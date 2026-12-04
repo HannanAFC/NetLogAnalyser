@@ -1,8 +1,5 @@
 import { useForm } from '@tanstack/react-form';
 import { useNavigate } from '@tanstack/react-router';
-import { DeleteUserDialogue } from './delete-user-dialogue';
-import type { ChangeUserDetailsPayload, ChangeUserPasswordPayload } from '#/features/users/schemas';
-import type { SettingsSectionProps } from '#/routes/_authenticated/settings';
 import { Button } from '#/components/ui/button';
 import { Card, CardDescription, CardLabel } from '#/components/ui/card';
 import { BodySm, Heading } from '#/components/ui/heading';
@@ -13,6 +10,9 @@ import { changeUserDetailsSchema, changeUserPasswordSchema } from '#/features/us
 import { apiError } from '#/lib/api/errors';
 import { cn, fieldError } from '#/lib/utils';
 import { useOverlay } from '#/lib/overlay/overlay-context';
+import { DeleteUserDialogue } from './delete-user-dialogue';
+import type { SettingsSectionProps } from '#/routes/_authenticated/settings';
+import type { ChangeUserDetailsPayload, ChangeUserPasswordPayload } from '#/features/users/schemas';
 
 export function AccountSection( { className }: SettingsSectionProps )
 {

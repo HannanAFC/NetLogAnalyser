@@ -7,11 +7,11 @@ import { Chart } from '@tanstack/react-charts';
 
 import { tooltip } from '@tanstack/charts/tooltip';
 import { decorative } from '@tanstack/charts/mark/decorative';
-import { Card, CardDescription } from '../ui/card';
-import type { TimeRangeParams } from '#/features/analytics/schemas';
 import { useTimeseries } from '#/features/analytics/hooks';
 import { resolveBucket } from '#/lib/time-range/timeseries-bucket';
 import { formatApiKeyDate } from '#/lib/utils';
+import { Card, CardDescription } from '../ui/card';
+import type { TimeRangeParams } from '#/features/analytics/schemas';
 
 interface TimeseriesSparklineProps
 {

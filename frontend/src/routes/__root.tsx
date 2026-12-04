@@ -5,8 +5,6 @@ import { FormDevtoolsPanel } from '@tanstack/react-form-devtools';
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools';
 import { TableDevtoolsPanel } from '@tanstack/react-table-devtools';
 import { Menu } from 'lucide-react';
-import type { RouterContext } from '#/lib/router-context';
-import type { User } from '#/lib/users/types';
 import { ThemeToggle } from '#/components/ui/theme-toggle';
 import { useSession } from '#/features/auth/hooks';
 import { NotFound } from '#/components/not-found';
@@ -17,6 +15,8 @@ import { env } from '#/lib/env';
 import '../styles.css';
 import { OverlayProvider } from '#/lib/overlay/overlay-context';
 import { useAppVersion } from '#/features/health/hooks';
+import type { User } from '#/lib/users/types';
+import type { RouterContext } from '#/lib/router-context';
 
 export const Route = createRootRouteWithContext< RouterContext >( )(
 {

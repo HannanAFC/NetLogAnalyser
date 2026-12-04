@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { changeUserDetailsRequest, changeUserPasswordRequest, deleteUserRequest } from './api';
-import type { ChangeUserDetailsPayload, ChangeUserPasswordPayload, DeleteUserPayload } from './schemas';
 import { sessionQueryKey } from '#/lib/auth/session-key';
 import { tokenStore } from '#/lib/auth/token-store';
+import { changeUserDetailsRequest, changeUserPasswordRequest, deleteUserRequest } from './api';
+import type { ChangeUserDetailsPayload, ChangeUserPasswordPayload, DeleteUserPayload } from './schemas';
 
 export function useChangeUserDetails( )
 {

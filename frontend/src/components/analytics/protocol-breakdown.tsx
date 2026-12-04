@@ -7,6 +7,7 @@ import {
 	tableFeatures,
 	useTable
 } from '@tanstack/react-table';
+import { useProtocols } from '#/features/analytics/hooks';
 import { Card } from '../ui/card';
 import { TableLoadingErrorMessage } from '../ui/table-loading-error-message';
 import { TableNoRecentsErrorMessage } from '../ui/table-no-recents-error-message';
@@ -14,7 +15,6 @@ import { TanStackDataTable } from '../ui/tanstack-data-table';
 import type { SkeletonColumn } from '../ui/skeleton-table';
 import type { PortEntry } from '#/lib/analytics/types';
 import type { TimeRangeParams } from '#/features/analytics/schemas';
-import { useProtocols } from '#/features/analytics/hooks';
 
 interface ProtocolBreakdownProps
 {

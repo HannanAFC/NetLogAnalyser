@@ -1,5 +1,5 @@
-import type { HTMLAttributes } from 'react';
 import { BodyText, Eyebrow, Heading } from '#/components/ui/heading';
+import type { HTMLAttributes } from 'react';
 
 export interface PageHeadingProps extends HTMLAttributes< HTMLDivElement >
 {

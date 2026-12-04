@@ -5,6 +5,7 @@ import {
     useTable
 } from '@tanstack/react-table';
 import { useMemo } from 'react';
+import { useAnomalies } from '#/features/analytics/hooks';
 import { TableLoadingErrorMessage } from '../ui/table-loading-error-message';
 import { TableNoRecentsErrorMessage } from '../ui/table-no-recents-error-message';
 import { TanStackDataTable } from '../ui/tanstack-data-table';
@@ -13,7 +14,6 @@ import type { TimeRangeParams } from '#/features/analytics/schemas';
 import type { HTMLAttributes } from 'react';
 import type { LogEntry } from '#/lib/logs/types';
 import type { SkeletonColumn } from '../ui/skeleton-table';
-import { useAnomalies } from '#/features/analytics/hooks';
 
 const PREVIEW_MIN_SCORE = 0.8;
 const PREVIEW_LIMIT     = 5;

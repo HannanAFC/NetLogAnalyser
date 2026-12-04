@@ -2,7 +2,6 @@
 import { useMemo } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 
-import type { TimeBucket } from '#/features/analytics/schemas';
 import { SummaryStatCards } from '#/components/summary-stat-cards';
 import { ProtocolBreakdown } from '#/components/analytics/protocol-breakdown';
 import { TimeseriesBucketSelector } from '#/components/analytics/timeseries-bucket-selector';
@@ -15,6 +14,7 @@ import { resolveBucket } from '#/lib/time-range/timeseries-bucket';
 import { createUseTimeRange, setCustomRange } from '#/lib/time-range/use-time-range';
 import { BodyText, Heading } from '#/components/ui/heading';
 import { PageWrapper } from '#/components/ui/page-wrapper';
+import type { TimeBucket } from '#/features/analytics/schemas';
 
 
 const analyticsSearchSchema = timeRangeSearchSchema.extend(

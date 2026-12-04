@@ -1,10 +1,10 @@
 import { queryOptions } from '@tanstack/react-query';
-import { getMe } from '../users/api';
-import type { User } from '#/lib/users/types';
 import { refreshRequest } from '#/features/auth/api';
 import { sessionQueryKey } from '#/lib/auth/session-key';
 import { hasSessionHint } from '#/lib/auth/session-hint';
 import { tokenStore } from '#/lib/auth/token-store';
+import { getMe } from '../users/api';
+import type { User } from '#/lib/users/types';
 
 export { sessionQueryKey };
 
