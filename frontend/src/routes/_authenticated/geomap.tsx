@@ -10,8 +10,8 @@ import { Button } from '#/components/ui/button';
 import { useGeo } from '#/features/analytics/hooks';
 import { timeRangeSearchSchema } from '#/lib/time-range/schema';
 import { createUseTimeRange, setCustomRange } from '#/lib/time-range/use-time-range';
-import type { Direction } from '#/features/analytics/schemas';
 import { BodyText, Heading } from '#/components/ui/heading';
+import type { Direction } from '#/features/analytics/schemas';
 
 const geomapSearchSchema = timeRangeSearchSchema
 .transform( ( data ) =>

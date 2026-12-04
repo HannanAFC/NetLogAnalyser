@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { OverlayOutlet } from '#/lib/overlay/overlay-outlet';
 import type { ReactNode } from 'react';
 import type { OverlayItem, OverlayOptions } from '#/lib/overlay/types';
-import { OverlayOutlet } from '#/lib/overlay/overlay-outlet';
 
 interface OverlayContextValue
 {

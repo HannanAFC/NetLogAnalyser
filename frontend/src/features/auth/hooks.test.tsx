@@ -1,11 +1,12 @@
-import { lastForgotPasswordEmail, lastResendVerificationEmail, refreshCallCount, setRefreshShouldFail, UNVERIFIED_EMAIL, VALID_EMAIL, VALID_PASSWORD, VALID_RESET_TOKEN, VALID_VERIFICATION_TOKEN } from '#/../test/mocks/handlers';
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { UNVERIFIED_EMAIL, VALID_EMAIL, VALID_PASSWORD, VALID_RESET_TOKEN, VALID_VERIFICATION_TOKEN, lastForgotPasswordEmail, lastResendVerificationEmail, refreshCallCount, setRefreshShouldFail } from '#/../test/mocks/handlers';
 import { createTestQueryClient } from '#/../test/test-utils';
 import { useForgotPassword, useLogin, useResendVerification, useResetPassword, useVerifyEmail } from '#/features/auth/hooks';
 import { sessionQueryKey, sessionQueryOptions } from '#/features/auth/queries';
 import { wrapperFor } from '#/lib/api/test-utils';
+import { setSessionHint } from '#/lib/auth/session-hint';
 import { tokenStore } from '#/lib/auth/token-store';
-import { act, renderHook, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 
 describe( 'useLogin', ( ) =>
 {
@@ -58,17 +59,18 @@ describe( 'route guard (ensureQueryData against sessionQueryOptions)', ( ) =>
 		setRefreshShouldFail( true );
 
 		const queryClient = createTestQueryClient( );
-		const session = await queryClient.ensureQueryData( sessionQueryOptions );
+		const session = await queryClient.query( sessionQueryOptions );
 
 		expect( session ).toBeNull( );
 	} );
 
 	it( 'resolves to the user when a valid refresh cookie is present', async( ) =>
 	{
+		setSessionHint( true );
 		// tokenStore starts empty (page reload); fetchSession should fall
 		// back to /auth/refresh, succeed, then call /users/me.
 		const queryClient = createTestQueryClient( );
-		const session = await queryClient.ensureQueryData( sessionQueryOptions );
+		const session = await queryClient.query( sessionQueryOptions );
 
 		expect( session ).toMatchObject( { email: VALID_EMAIL } );
 		expect( tokenStore.get( ) ).toBe( 'refreshed-access-token' );

@@ -1,6 +1,6 @@
 import { Card, CardTitle } from '#/components/ui/card';
-import type { ApiKey } from '#/lib/api-keys/types';
 import { formatApiKeyDate } from '#/lib/utils';
+import type { ApiKey } from '#/lib/api-keys/types';
 
 export function RevokedKeyRow( { apiKey }: { apiKey: ApiKey } )
 {

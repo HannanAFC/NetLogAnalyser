@@ -14,7 +14,7 @@ jobs:
 
     environment:
       name: ${{ inputs.environment }}
-      url: ${{ inputs.environment == 'Staging' && vars.STAGING_URL || vars.PRODUCTION_URL }}
+      url: ${{ inputs.environment == 'Staging' && vars.FRONTEND_URL_STAGING || vars.FRONTEND_URL_PRODUCTION }}
 
     steps:
       - name: Checkout Code

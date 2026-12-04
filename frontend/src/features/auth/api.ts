@@ -1,5 +1,5 @@
-import type { ForgotPasswordPayload, LoginPayload, RegisterRequestBody, ResendVerificationPayload, ResetPasswordPayload } from '#/features/auth/schemas';
 import { apiClient } from '#/lib/api/client';
+import type { ForgotPasswordPayload, LoginPayload, RegisterRequestBody, ResendVerificationPayload, ResetPasswordPayload } from '#/features/auth/schemas';
 import type { AuthTokenResponse, RefreshResponse, RegisterResponse } from '#/lib/auth/types';
 
 export async function loginRequest( payload: LoginPayload ): Promise< AuthTokenResponse >

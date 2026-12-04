@@ -1,6 +1,6 @@
+import { describe, expect, it } from 'vitest';
 import { initialLogsQueryOptions, logsInfiniteQueryOptions } from '#/features/logs/queries';
 import { createTestQueryClient } from '#/../test/test-utils';
-import { describe, expect, it } from 'vitest';
 
 describe( 'initialLogsQueryOptions', ( ) =>
 {
@@ -35,7 +35,7 @@ describe( 'initialLogsQueryOptions', ( ) =>
 	it( 'resolves entries from the mock logs endpoint', async( ) =>
 	{
 		const queryClient = createTestQueryClient( );
-		const data = await queryClient.ensureQueryData( initialLogsQueryOptions( 20 ) );
+		const data = await queryClient.query( initialLogsQueryOptions( 20 ) );
 
 		expect( data.entries ).toBeDefined( );
 		expect( data.entries.length ).toBeGreaterThan( 0 );
