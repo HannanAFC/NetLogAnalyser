@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { fumadocsMdx } from 'fumadocs-mdx/vite';
 import { nitro } from 'nitro/vite';
 
-const envKeys = [ 'DOCS_URL', 'FRONTEND_URL', 'BACKEND_URL', 'OPENAPI_URL' ];
+const envKeys = [ 'DOCS_URL', 'FRONTEND_URL', 'BACKEND_URL', 'OPENAPI_URL', 'OPENAPI_FILE' ];
 
 export default defineConfig( ( { mode } ) =>
     {

@@ -5,10 +5,10 @@ import { tooltip } from '@tanstack/charts/tooltip';
 import { Chart } from '@tanstack/react-charts';
 
 import { decorative } from '@tanstack/charts/mark/decorative';
-import { Card, CardDescription } from '../ui/card';
-import type { TimeBucket, TimeRangeParams } from '#/features/analytics/schemas';
 import { useTimeseries } from '#/features/analytics/hooks';
 import { formatApiKeyDate } from '#/lib/utils';
+import { Card, CardDescription } from '../ui/card';
+import type { TimeBucket, TimeRangeParams } from '#/features/analytics/schemas';
 
 interface TimeseriesChartProps
 {

@@ -1,9 +1,9 @@
 import { Ban } from 'lucide-react';
-import type { ApiKey } from '#/lib/api-keys/types';
-import type { HTMLAttributes } from 'react';
 import { Button } from '#/components/ui/button';
 import { Card, CardTitle } from '#/components/ui/card';
 import { cn, formatApiKeyDate } from '#/lib/utils';
+import type { HTMLAttributes } from 'react';
+import type { ApiKey } from '#/lib/api-keys/types';
 
 export interface ApiKeyRowProps extends HTMLAttributes< HTMLDivElement >
 {

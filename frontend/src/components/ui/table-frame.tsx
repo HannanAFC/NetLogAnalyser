@@ -1,6 +1,6 @@
 // components/ui/table-frame.tsx
-import type { HTMLAttributes, ReactNode, RefObject } from 'react';
 import { cn } from '#/lib/utils';
+import type { HTMLAttributes, ReactNode, RefObject } from 'react';
 
 export type TableHeightVariant = 'sm' | 'md' | 'lg';
 

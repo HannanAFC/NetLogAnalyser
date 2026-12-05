@@ -1,7 +1,6 @@
 import { useForm } from '@tanstack/react-form';
 import { Link, createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import { z } from 'zod';
-import { Input, Label } from '../components/ui/input';
 import { Card } from '#/components/ui/card';
 import { BodySm } from '#/components/ui/heading';
 import { PageWrapper } from '#/components/ui/page-wrapper';
@@ -12,6 +11,7 @@ import { loginSchema } from '#/features/auth/schemas';
 import { apiError, isEmailNotVerifiedError } from '#/lib/api/errors';
 import { useEmailVerificationEnabled } from '#/features/config/hooks';
 import { Button } from '#/components/ui/button';
+import { Input, Label } from '../components/ui/input';
 
 const loginSearchSchema = z.object(
 	{

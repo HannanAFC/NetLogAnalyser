@@ -1,12 +1,6 @@
 import { useForm } from '@tanstack/react-form';
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { CreatedKeyRow } from './created-key-row';
-import { ApiKeyRow } from './api-key-row';
-import { RevokedKeyRow } from './revoked-key-row';
-import { ApiKeyRowSkeleton } from './api-key-row-skeleton';
-import type { CreatedApiKey } from '#/lib/api-keys/types';
-import type { SettingsSectionProps } from '#/routes/_authenticated/settings';
 import { apiError } from '#/lib/api/errors';
 import { Button } from '#/components/ui/button';
 import { BodySm, Heading } from '#/components/ui/heading';
@@ -15,6 +9,12 @@ import { createApiKeySchema } from '#/features/api-keys/schemas';
 import { useApiKeys, useCreateApiKey, useRevokeApiKey } from '#/features/api-keys/hooks';
 import { cn } from '#/lib/utils';
 import { Card } from '#/components/ui/card';
+import { ApiKeyRowSkeleton } from './api-key-row-skeleton';
+import { RevokedKeyRow } from './revoked-key-row';
+import { ApiKeyRow } from './api-key-row';
+import { CreatedKeyRow } from './created-key-row';
+import type { SettingsSectionProps } from '#/routes/_authenticated/settings';
+import type { CreatedApiKey } from '#/lib/api-keys/types';
 
 export function ApiKeysSection( { className }: SettingsSectionProps )
 {

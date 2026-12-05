@@ -1,12 +1,12 @@
 import { Fragment, useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
+import { cn } from '#/lib/utils';
 import { TableFrame } from './table-frame';
 import { SkeletonTableRows } from './skeleton-table';
 import type { ReactNode } from 'react';
 import type { Row, Table } from '@tanstack/react-table';
 import type { TableHeightVariant } from './table-frame';
 import type { SkeletonColumn } from './skeleton-table';
-import { cn } from '#/lib/utils';
 
 const DEFAULT_ESTIMATED_ROW_HEIGHT = 40;
 

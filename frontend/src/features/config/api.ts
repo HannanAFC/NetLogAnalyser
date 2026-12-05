@@ -1,5 +1,5 @@
-import type { ConfigResponse } from '#/lib/config/types';
 import { apiClient } from '#/lib/api/client';
+import type { ConfigResponse } from '#/lib/config/types';
 
 export async function getConfig( ): Promise< ConfigResponse >
 {

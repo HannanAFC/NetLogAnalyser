@@ -2,7 +2,6 @@ import { useForm } from '@tanstack/react-form';
 import { Link, createFileRoute, redirect } from '@tanstack/react-router';
 import { useState } from 'react';
 import { z } from 'zod';
-import { Input, Label } from '../components/ui/input';
 import { Card } from '#/components/ui/card';
 import { BodySm, BodyText, Heading } from '#/components/ui/heading';
 import { useResetPassword } from '#/features/auth/hooks';
@@ -12,6 +11,7 @@ import { apiError } from '#/lib/api/errors';
 import { fieldError } from '#/lib/utils';
 import { configQueryOptions } from '#/features/config/queries';
 import { Button } from '#/components/ui/button';
+import { Input, Label } from '../components/ui/input';
 
 const resetSearchSchema = z.object(
 	{

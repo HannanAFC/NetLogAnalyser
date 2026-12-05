@@ -2,7 +2,6 @@ import { useForm } from '@tanstack/react-form';
 import { Link, createFileRoute, redirect } from '@tanstack/react-router';
 import { useState } from 'react';
 import { User2 } from 'lucide-react';
-import type { MouseEvent } from 'react';
 import { Card } from '#/components/ui/card';
 import { BodySm, BodyText, Heading } from '#/components/ui/heading';
 import { PageWrapper } from '#/components/ui/page-wrapper';
@@ -18,6 +17,7 @@ import { useOverlay } from '#/lib/overlay/overlay-context';
 import { PrivacyOverlay } from '#/components/register/privacy-overlay';
 import { TermsOverlay } from '#/components/register/terms-overlay';
 import { useEmailVerificationEnabled } from '#/features/config/hooks';
+import type { MouseEvent } from 'react';
 
 export const Route = createFileRoute( '/register' )(
 {

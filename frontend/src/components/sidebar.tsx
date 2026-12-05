@@ -1,10 +1,10 @@
 import { Link, useLocation } from '@tanstack/react-router';
 import { Activity, BarChart3, Globe, History, LayoutDashboard, Menu, Settings, ShieldAlert, X } from 'lucide-react';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
 import { Button } from '#/components/ui/button';
 import { BodySm } from '#/components/ui/heading';
 import { cn } from '#/lib/utils';
+import type { ReactNode } from 'react';
 
 interface SidebarContextValue
 {

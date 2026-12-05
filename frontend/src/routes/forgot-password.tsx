@@ -1,7 +1,6 @@
 import { useForm } from '@tanstack/react-form';
 import { Link, createFileRoute, redirect } from '@tanstack/react-router';
 import { useState } from 'react';
-import { Input, Label } from '../components/ui/input';
 import { Card } from '#/components/ui/card';
 import { BodySm, BodyText, Heading } from '#/components/ui/heading';
 import { useForgotPassword } from '#/features/auth/hooks';
@@ -11,6 +10,7 @@ import { apiError } from '#/lib/api/errors';
 import { fieldError } from '#/lib/utils';
 import { configQueryOptions } from '#/features/config/queries';
 import { Button } from '#/components/ui/button';
+import { Input, Label } from '../components/ui/input';
 
 export const Route = createFileRoute( '/forgot-password' )(
 {

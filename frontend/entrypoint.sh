@@ -1,9 +1,9 @@
 #!/bin/sh
 set -e
 
-if [ -f /app/node_modules/.pnpm-lock.yaml ] && ! cmp -s /app/pnpm-lock.yaml /app/node_modules/.pnpm-lock.yaml 2>/dev/null; then
+if [ -f /app/node_modules/.pnpm-lock.yaml ] && ! diff -q --strip-trailing-cr /app/pnpm-lock.yaml /app/node_modules/.pnpm-lock.yaml >/dev/null 2>&1; then
   echo "Lockfile mismatch, reinstalling dependencies..."
-  rm -rf /app/node_modules
+  find /app/node_modules -mindepth 1 -delete
   pnpm install --no-frozen-lockfile
 fi
 

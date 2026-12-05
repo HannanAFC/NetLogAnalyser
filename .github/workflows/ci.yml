@@ -41,12 +41,22 @@ jobs:
             text="$COMMIT_MESSAGE"
           fi
 
+          subject="${text%%$'\n'*}"
+          if [[ "$subject" == "Merge pull request "* ]]; then
+            rest="${text#*$'\n'}"
+            rest="${rest#$'\n'}"
+            subject="${rest%%$'\n'*}"
+          fi
+
           skip=false
           skip_docs_site=false
-          case "$text" in
-            *"[skip-tests]"*) skip=true; skip_docs_site=true ;;
-            *"docs:"*)        skip=true ;;
-          esac
+          if [[ "$text" == *"[skip-tests]"* ]]; then
+            skip=true
+            skip_docs_site=true
+          # Only a change labelled docs (docs:, docs(scope): or docs!:) skips the tests
+          elif [[ "$subject" =~ ^docs(\([^\)]*\))?!?: ]]; then
+            skip=true
+          fi
 
           echo "skip-tests=$skip" >> "$GITHUB_OUTPUT"
           echo "skip-docs-site=$skip_docs_site" >> "$GITHUB_OUTPUT"
@@ -60,6 +70,89 @@ jobs:
       skip-tests: ${{ needs.gate.outputs.skip-tests == 'true' }}
       skip-docs-site: ${{ needs.gate.outputs.skip-docs-site == 'true' }}
 
+  # Builds the docs site image here rather than on the Dokploy server, which then only pulls it (docker-compose.yml)
+  build-docs:
+    name: Build Docs Image
+    if: |
+      github.event_name == 'push' &&
+      ( github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main' ) &&
+      !( contains(github.event.head_commit.message, '[skip-deploy]') ) &&
+      needs.gate.outputs.skip-tests != 'true'
+    needs: [ gate, tests ]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+
+    env:
+      TAG: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+      DOCS_URL: ${{ github.ref == 'refs/heads/main' && vars.DOCS_URL_PRODUCTION || vars.DOCS_URL_STAGING }}
+      FRONTEND_URL: ${{ github.ref == 'refs/heads/main' && vars.FRONTEND_URL_PRODUCTION || vars.FRONTEND_URL_STAGING }}
+      BACKEND_URL: ${{ github.ref == 'refs/heads/main' && vars.BACKEND_URL_PRODUCTION || vars.BACKEND_URL_STAGING }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Check URL Variables
+        run: |
+          for name in DOCS_URL FRONTEND_URL BACKEND_URL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::${name}_${TAG^^} is not set in the repository's Actions variables."
+              exit 1
+            fi
+          done
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
+
+      - name: Install Python
+        run: uv python install 3.14
+
+      - name: Install Backend Dependencies
+        run: uv sync --frozen
+        working-directory: backend
+
+      # The app only has to import, so the required settings are placeholders. BACKEND_URL ends up in the schema.
+      - name: Export OpenAPI Schema
+        run: uv run python export_openapi.py ../docs-site/openapi.json
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql+psycopg://unused:unused@localhost/unused
+          SECRET_KEY: unused
+          REDIS_URL: redis://localhost:6379
+
+      # Image names must be lowercase, and the owner isn't (docker/metadata-action does this for the release images)
+      - name: Set Image Name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/netloganalyser-docs" >> "$GITHUB_ENV"
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push
+        uses: docker/build-push-action@v7
+        with:
+          context: ./docs-site
+          target: production
+          platforms: linux/amd64
+          push: true
+          build-args: |
+            DOCS_URL=${{ env.DOCS_URL }}
+            FRONTEND_URL=${{ env.FRONTEND_URL }}
+            BACKEND_URL=${{ env.BACKEND_URL }}
+          tags: |
+            ${{ env.IMAGE }}:${{ env.TAG }}
+            ${{ env.IMAGE }}:sha-${{ github.sha }}
+          cache-from: type=gha,scope=docs-${{ env.TAG }}
+          cache-to: type=gha,mode=max,scope=docs-${{ env.TAG }}
+
   deploy-staging:
     name: Deploy Staging
     if: |
@@ -67,7 +160,7 @@ jobs:
       github.ref == 'refs/heads/staging' &&
       !( contains(github.event.head_commit.message, '[skip-deploy]') ) &&
       needs.gate.outputs.skip-tests != 'true'
-    needs: [ gate, tests ]
+    needs: [ gate, tests, build-docs ]
     uses: ./.github/workflows/deploy.yml
     with:
       environment: Staging
@@ -80,7 +173,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       !( contains(github.event.head_commit.message, '[skip-deploy]') ) &&
       needs.gate.outputs.skip-tests != 'true'
-    needs: [ gate, tests ]
+    needs: [ gate, tests, build-docs ]
     uses: ./.github/workflows/deploy.yml
     with:
       environment: Production

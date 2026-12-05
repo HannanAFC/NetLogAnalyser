@@ -2,7 +2,6 @@ import { useForm } from '@tanstack/react-form';
 import { Link, createFileRoute, redirect } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';
-import { Input, Label } from '../components/ui/input';
 import { Card } from '#/components/ui/card';
 import { BodySm, BodyText, Heading } from '#/components/ui/heading';
 import { useResendVerification, useSession, useVerifyEmail } from '#/features/auth/hooks';
@@ -12,6 +11,7 @@ import { fieldError } from '#/lib/utils';
 import { sessionQueryOptions } from '#/features/auth/queries';
 import { configQueryOptions } from '#/features/config/queries';
 import { Button } from '#/components/ui/button';
+import { Input, Label } from '../components/ui/input';
 
 const verifySearchSchema = z.object(
 	{

@@ -209,3 +209,6 @@ AGENTS.md
 # ML model artifacts (mounted into the backend from ./models; see backend/ml/README.md)
 /models/*
 !/models/README.md
+
+# Exported by backend/export_openapi.py for the docs image build (CI)
+docs-site/openapi.json
