@@ -1,7 +1,7 @@
 # For the docs-site, the image is built directly with all images generated as thsi is a slow process.
 # The image is then pulled by Dokploy
 
-FROM node:26.13.0-slim AS deps
+FROM node:26.14.0-slim AS deps
 WORKDIR /app
 
 RUN npm install -g corepack && corepack enable
@@ -40,7 +40,7 @@ RUN pnpm run generate:api && pnpm run build
 
 
 # The server output imports some packages at runtime instead of bundling them
-FROM node:26.13.0-slim AS prod-deps
+FROM node:26.14.0-slim AS prod-deps
 WORKDIR /app
 
 RUN npm install -g corepack && corepack enable
@@ -48,7 +48,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --prod --frozen-lockfile
 
 
-FROM node:26.13.0-slim AS production
+FROM node:26.14.0-slim AS production
 WORKDIR /app
 
 ENV NODE_ENV=production
